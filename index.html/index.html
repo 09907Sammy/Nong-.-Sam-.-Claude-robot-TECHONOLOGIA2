@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>ROBO SURVEYOR — สำรวจจักรวาลด้วยหุ่นยนต์ของคุณ</title>
+<meta name="description" content="เกมประกอบหุ่นยนต์ สำรวจแมพต่างๆ เก็บแร่ธาตุครบ 118 ธาตุ คราฟอุปกรณ์ และขายของ">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ BOOT / LOADING ============ -->
+<div id="screen-boot" class="screen active">
+  <div class="boot-wrap">
+    <div class="boot-logo">🤖</div>
+    <h1 class="glitch-title">ROBO SURVEYOR</h1>
+    <p class="boot-sub">ประกอบ • สำรวจ • เก็บสะสม • อัพเกรด</p>
+    <button id="btn-start-boot" class="btn btn-primary btn-lg">เริ่มเกม</button>
+  </div>
+  <div class="scanlines"></div>
+</div>
+
+<!-- ============ BUILD / CUSTOMIZE ROBOT ============ -->
+<div id="screen-build" class="screen">
+  <header class="topbar">
+    <h2>🛠️ ประกอบหุ่นยนต์ของคุณ</h2>
+  </header>
+  <div class="build-layout">
+    <div class="build-preview">
+      <div class="robot-frame">
+        <div class="robot-part rp-head" id="preview-head">🔲</div>
+        <div class="robot-part rp-body" id="preview-body">🟦</div>
+        <div class="robot-part rp-arm-l" id="preview-armL">🦾</div>
+        <div class="robot-part rp-arm-r" id="preview-armR">🦾</div>
+        <div class="robot-part rp-leg-l" id="preview-legL">🦿</div>
+        <div class="robot-part rp-leg-r" id="preview-legR">🦿</div>
+      </div>
+      <p class="hint-text">เลือกชิ้นส่วนเริ่มต้น (ชุดพื้นฐานฟรี — อัพเกรดเพิ่มได้ภายหลังที่ฐานคราฟ)</p>
+    </div>
+    <div class="build-options" id="build-options"></div>
+  </div>
+  <footer class="build-footer">
+    <button id="btn-confirm-build" class="btn btn-primary btn-lg">✅ ยืนยัน และเริ่มภารกิจ</button>
+  </footer>
+</div>
+
+<!-- ============ HUB / MAIN MENU ============ -->
+<div id="screen-hub" class="screen">
+  <header class="topbar hub-topbar">
+    <div class="hub-title">
+      <span class="robo-mini">🤖</span>
+      <div>
+        <h2>ฐานปฏิบัติการ</h2>
+        <span class="sub">พร้อมสำหรับภารกิจถัดไป</span>
+      </div>
+    </div>
+    <div class="stat-pills">
+      <div class="pill pill-money">💰 <span id="hub-money">0</span></div>
+      <div class="pill pill-elements">⚛️ <span id="hub-elements">0</span>/118</div>
+    </div>
+  </header>
+
+  <div class="hub-grid">
+    <button class="hub-card hub-card-play" data-screen="mapselect">
+      <div class="hub-card-icon">🚀</div>
+      <div class="hub-card-title">PLAY — ออกสำรวจ</div>
+      <div class="hub-card-sub">เลือกแมพและเริ่มภารกิจ</div>
+    </button>
+    <button class="hub-card" data-screen="craft">
+      <div class="hub-card-icon">🔧</div>
+      <div class="hub-card-title">คราฟ / อัพเกรด</div>
+      <div class="hub-card-sub">ชิ้นส่วน กระเป๋า เครื่องมือ</div>
+    </button>
+    <button class="hub-card" data-screen="shop">
+      <div class="hub-card-icon">🛒</div>
+      <div class="hub-card-title">ร้านค้า</div>
+      <div class="hub-card-sub">ขายแร่ธาตุและวัตถุดิบ</div>
+    </button>
+    <button class="hub-card" data-screen="dex">
+      <div class="hub-card-icon">🧪</div>
+      <div class="hub-card-title">สารานุกรมธาตุ</div>
+      <div class="hub-card-sub">ตารางธาตุที่ค้นพบแล้ว</div>
+    </button>
+    <button class="hub-card" data-screen="help">
+      <div class="hub-card-icon">📖</div>
+      <div class="hub-card-title">วิธีการเล่น</div>
+      <div class="hub-card-sub">คำแนะนำฉบับเต็ม</div>
+    </button>
+  </div>
+</div>
+
+<!-- ============ MAP SELECT ============ -->
+<div id="screen-mapselect" class="screen">
+  <header class="topbar">
+    <button class="btn-back" data-back="hub">← กลับ</button>
+    <h2>🗺️ เลือกแมพสำรวจ</h2>
+  </header>
+  <div id="map-grid" class="map-grid"></div>
+</div>
+
+<!-- ============ CRAFT ============ -->
+<div id="screen-craft" class="screen">
+  <header class="topbar">
+    <button class="btn-back" data-back="hub">← กลับ</button>
+    <h2>🔧 คราฟ / อัพเกรดอุปกรณ์</h2>
+    <div class="pill pill-money">💰 <span id="craft-money">0</span></div>
+  </header>
+  <div class="craft-tabs">
+    <button class="tab-btn active" data-tab="parts">ชิ้นส่วนหุ่นยนต์</button>
+    <button class="tab-btn" data-tab="backpack">กระเป๋า</button>
+    <button class="tab-btn" data-tab="tools">เครื่องมือ</button>
+  </div>
+  <div id="craft-content" class="craft-content"></div>
+</div>
+
+<!-- ============ SHOP ============ -->
+<div id="screen-shop" class="screen">
+  <header class="topbar">
+    <button class="btn-back" data-back="hub">← กลับ</button>
+    <h2>🛒 ร้านค้า — ขายของสะสม</h2>
+    <div class="pill pill-money">💰 <span id="shop-money">0</span></div>
+  </header>
+  <div class="shop-toolbar">
+    <button id="btn-sell-all" class="btn btn-primary">ขายทั้งหมด</button>
+    <span class="hint-text">แตะไอเทมเพื่อขาย 1 ชิ้น • กดค้างเพื่อขายทั้งสแตก</span>
+  </div>
+  <div id="shop-grid" class="inventory-grid"></div>
+</div>
+
+<!-- ============ ELEMENT DEX ============ -->
+<div id="screen-dex" class="screen">
+  <header class="topbar">
+    <button class="btn-back" data-back="hub">← กลับ</button>
+    <h2>🧪 สารานุกรมธาตุ (<span id="dex-count">0</span>/118)</h2>
+  </header>
+  <div id="dex-grid" class="dex-grid"></div>
+</div>
+
+<!-- ============ HELP ============ -->
+<div id="screen-help" class="screen">
+  <header class="topbar">
+    <button class="btn-back" data-back="hub">← กลับ</button>
+    <h2>📖 วิธีการเล่น</h2>
+  </header>
+  <div class="help-content"></div>
+</div>
+
+<!-- ============ EXPLORING (GAME CANVAS) ============ -->
+<div id="screen-game" class="screen">
+  <div class="game-hud-top">
+    <button id="btn-exit-game" class="btn btn-danger btn-sm">✕ ออกจากแมพ</button>
+    <div class="game-map-name" id="game-map-name">แมพ</div>
+    <div class="pill pill-money">💰 <span id="game-money">0</span></div>
+  </div>
+  <canvas id="game-canvas"></canvas>
+  <div class="game-hud-bottom">
+    <div class="backpack-bar">
+      <span>🎒</span>
+      <div class="backpack-track"><div id="backpack-fill" class="backpack-fill"></div></div>
+      <span id="backpack-label">0/0</span>
+    </div>
+    <div id="mine-prompt" class="mine-prompt hidden">กด <b>E</b> เพื่อเก็บ: <span id="mine-target-name"></span></div>
+    <div id="mine-progress-wrap" class="mine-progress-wrap hidden">
+      <div id="mine-progress" class="mine-progress"></div>
+    </div>
+  </div>
+  <div class="game-controls-mobile" id="mobile-controls">
+    <div class="dpad">
+      <button data-dir="up">▲</button>
+      <button data-dir="left">◀</button>
+      <button data-dir="down">▼</button>
+      <button data-dir="right">▶</button>
+    </div>
+    <button id="btn-mine-mobile" class="btn-mine-mobile">⛏️ เก็บ</button>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div id="modal-element" class="modal hidden">
+  <div class="modal-box element-modal-box">
+    <div class="element-modal-symbol" id="em-symbol">H</div>
+    <h3 id="em-name">Hydrogen</h3>
+    <div class="element-modal-grid">
+      <div><span class="lbl">เลขอะตอม</span><span id="em-z"></span></div>
+      <div><span class="lbl">มวลอะตอม</span><span id="em-mass"></span></div>
+      <div><span class="lbl">สถานะ</span><span id="em-state"></span></div>
+      <div><span class="lbl">หมู่</span><span id="em-group"></span></div>
+      <div><span class="lbl">คาบ</span><span id="em-period"></span></div>
+      <div><span class="lbl">ประเภทธาตุ</span><span id="em-category"></span></div>
+    </div>
+    <p class="em-new-badge" id="em-new-badge">🎉 ค้นพบธาตุใหม่!</p>
+    <button class="btn btn-primary" id="btn-close-element">เก็บเข้ากระเป๋า</button>
+  </div>
+</div>
+
+<div id="modal-generic" class="modal hidden">
+  <div class="modal-box">
+    <p id="generic-modal-text"></p>
+    <button class="btn btn-primary" id="btn-close-generic">ตกลง</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="elements.js"></script>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
